@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralNexus | The Complete ML Masterclass</title>
+    <link rel="stylesheet" href="ml-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Neural<span>Nexus</span></h2>
+        <nav>
+            <a href="#basics">01. The Perceptron</a>
+            <a href="#layers">02. Hidden Layers</a>
+            <a href="#math">03. The Math</a>
+            <a href="#training">04. Backpropagation</a>
+            <a href="#zoo">05. Model Zoo</a>
+            <a href="#overfit">06. Optimization</a>
+        </nav>
+    </div>
+
+    <main class="content">
+        <section id="basics" class="lesson-block">
+            <span class="step-tag">Step 01: Foundations</span>
+            <h1>The Artificial Neuron (Perceptron)</h1>
+            <p>Just like a biological neuron receives signals from dendrites, an artificial neuron receives **inputs**. It multiplies each input by a **weight** (importance) and adds a **bias** (baseline).</p>
+            
+            <div class="math-box">
+                $$ y = f\left( \sum_{i=1}^{n} w_i x_i + b \right) $$
+            </div>
+            
+        </section>
+
+        <section id="layers" class="lesson-block">
+            <span class="step-tag">Step 02: Deep Learning</span>
+            <h1>From One to Many: Hidden Layers</h1>
+            <p>A "Deep" Neural Network is simply a stack of these neurons. The **Hidden Layers** allow the machine to learn complex features (like circles or eyes) that the input layer cannot see.</p>
+            <div class="viz-box" id="network-playground">
+                </div>
+        </section>
+
+        <section id="math" class="lesson-block">
+            <h1>Activation Functions: The Spark</h1>
+            <p>Without these, a Neural Network is just a giant linear equation. Activation functions decide if a neuron should "fire."</p>
+            <div class="activation-grid">
+                <div class="act-card"><h4>Sigmoid</h4><p>Great for probability (0 to 1).</p></div>
+                <div class="act-card"><h4>ReLU</h4><p>The industry standard. Fast and efficient.</p></div>
+                <div class="act-card"><h4>Softmax</h4><p>Used in the final layer for classification.</p></div>
+            </div>
+        </section>
+
+        <section id="zoo" class="lesson-block">
+            <h1>The Model Zoo: Choose Your Weapon</h1>
+            <table class="model-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Best For...</th>
+                        <th>Real-World Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>CNN</b> (Convolutional)</td><td>Images / Vision</td><td>Facial Recognition</td></tr>
+                    <tr><td><b>RNN / LSTM</b></td><td>Sequences / Time</td><td>Stock Prediction</td></tr>
+                    <tr><td><b>Transformers</b></td><td>Language / Context</td><td>ChatGPT / Translation</td></tr>
+                </tbody>
+            </table>
+            
+        </section>
+
+        <section id="overfit" class="lesson-block">
+            <h1>The Overfitting Trap</h1>
+            <p>Overfitting is when your model "memorizes" the training data but fails on new data. It's like a student who learns the answers but doesn't understand the concepts.</p>
+            <div class="split-view">
+                <div class="view-box overfit"><h4>Overfit</h4><p>Too Complex (High Variance)</p></div>
+                <div class="view-box robust"><h4>Robust</h4><p>Just Right (Generalization)</p></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
