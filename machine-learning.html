@@ -5,46 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeuralNexus | The Complete ML Masterclass</title>
     <link rel="stylesheet" href="ml-style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-    <div class="sidebar">
+    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">🌙 Theme</button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰ Topics</button>
+
+    <aside class="sidebar">
         <h2>Neural<span>Nexus</span></h2>
         <nav>
-            <a href="#basics">01. The Perceptron</a>
+            <a href="#basics" class="active">01. The Perceptron</a>
             <a href="#layers">02. Hidden Layers</a>
             <a href="#math">03. The Math</a>
             <a href="#training">04. Backpropagation</a>
             <a href="#zoo">05. Model Zoo</a>
             <a href="#overfit">06. Optimization</a>
         </nav>
-    </div>
+    </aside>
 
     <main class="content">
         <section id="basics" class="lesson-block">
             <span class="step-tag">Step 01: Foundations</span>
             <h1>The Artificial Neuron (Perceptron)</h1>
-            <p>Just like a biological neuron receives signals from dendrites, an artificial neuron receives **inputs**. It multiplies each input by a **weight** (importance) and adds a **bias** (baseline).</p>
-            
+            <p>Just like a biological neuron receives signals from dendrites, an artificial neuron receives <strong>inputs</strong>. It multiplies each input by a <strong>weight</strong> (importance) and adds a <strong>bias</strong> (baseline).</p>
             <div class="math-box">
                 $$ y = f\left( \sum_{i=1}^{n} w_i x_i + b \right) $$
             </div>
-            
         </section>
 
         <section id="layers" class="lesson-block">
             <span class="step-tag">Step 02: Deep Learning</span>
             <h1>From One to Many: Hidden Layers</h1>
-            <p>A "Deep" Neural Network is simply a stack of these neurons. The **Hidden Layers** allow the machine to learn complex features (like circles or eyes) that the input layer cannot see.</p>
+            <p>A "Deep" Neural Network is simply a stack of these neurons. The <strong>hidden layers</strong> allow the machine to learn complex features (like circles or eyes) that the input layer cannot see.</p>
             <div class="viz-box" id="network-playground">
+                <div class="play-row">
+                    <span>Input Layer</span>
+                    <div class="pulse-line"></div>
+                    <span>Hidden Layer</span>
+                    <div class="pulse-line delay"></div>
+                    <span>Output</span>
                 </div>
+                <div class="play-bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <svg class="network-svg" id="networkSvg" viewBox="0 0 640 180" aria-label="Neural network signal animation"></svg>
+                <p class="play-caption">Live signal flow simulation: pulses and activations indicate how values travel and transform through the network.</p>
+            </div>
         </section>
 
         <section id="math" class="lesson-block">
+            <span class="step-tag">Step 03: Non-Linearity</span>
             <h1>Activation Functions: The Spark</h1>
-            <p>Without these, a Neural Network is just a giant linear equation. Activation functions decide if a neuron should "fire."</p>
+            <p>Without these, a neural network is just a giant linear equation. Activation functions decide if a neuron should "fire."</p>
             <div class="activation-grid">
                 <div class="act-card"><h4>Sigmoid</h4><p>Great for probability (0 to 1).</p></div>
                 <div class="act-card"><h4>ReLU</h4><p>The industry standard. Fast and efficient.</p></div>
@@ -52,7 +68,18 @@
             </div>
         </section>
 
+        <section id="training" class="lesson-block">
+            <span class="step-tag">Step 04: Training Loop</span>
+            <h1>Backpropagation: Learning from Mistakes</h1>
+            <p>Backpropagation computes how much each weight contributed to the error, then nudges those weights in the right direction.</p>
+            <div class="math-box">
+                $$ w = w - \eta \cdot \frac{\partial L}{\partial w} $$
+            </div>
+            <p>Here, <strong>\(\eta\)</strong> is the learning rate and <strong>\( \frac{\partial L}{\partial w} \)</strong> is the gradient that tells us how to reduce loss.</p>
+        </section>
+
         <section id="zoo" class="lesson-block">
+            <span class="step-tag">Step 05: Architectures</span>
             <h1>The Model Zoo: Choose Your Weapon</h1>
             <table class="model-table">
                 <thead>
@@ -68,17 +95,99 @@
                     <tr><td><b>Transformers</b></td><td>Language / Context</td><td>ChatGPT / Translation</td></tr>
                 </tbody>
             </table>
-            
         </section>
 
         <section id="overfit" class="lesson-block">
+            <span class="step-tag">Step 06: Generalization</span>
             <h1>The Overfitting Trap</h1>
-            <p>Overfitting is when your model "memorizes" the training data but fails on new data. It's like a student who learns the answers but doesn't understand the concepts.</p>
+            <p>Overfitting is when your model memorizes training data but fails on unseen examples. It is like a student who remembers answers without understanding concepts.</p>
             <div class="split-view">
                 <div class="view-box overfit"><h4>Overfit</h4><p>Too Complex (High Variance)</p></div>
                 <div class="view-box robust"><h4>Robust</h4><p>Just Right (Generalization)</p></div>
             </div>
         </section>
     </main>
+
+    <script>
+      const btn = document.getElementById("mobileMenuBtn");
+      const sidebar = document.querySelector(".sidebar");
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const navLinks = Array.from(document.querySelectorAll(".sidebar nav a"));
+      const sections = Array.from(document.querySelectorAll(".lesson-block"));
+
+      btn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => sidebar.classList.remove("open"));
+      });
+
+      const storedTheme = localStorage.getItem("nn-theme");
+      if (storedTheme === "dark") document.body.classList.add("dark-theme");
+      themeBtn.textContent = document.body.classList.contains("dark-theme") ? "☀️ Theme" : "🌙 Theme";
+      themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+        const isDark = document.body.classList.contains("dark-theme");
+        localStorage.setItem("nn-theme", isDark ? "dark" : "light");
+        themeBtn.textContent = isDark ? "☀️ Theme" : "🌙 Theme";
+      });
+
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px", threshold: 0.2 });
+      sections.forEach(section => spyObserver.observe(section));
+
+      // Tiny interactive network animation.
+      const svg = document.getElementById("networkSvg");
+      const NS = "http://www.w3.org/2000/svg";
+      const nodes = {
+        i1:[80,45], i2:[80,135],
+        h1:[280,30], h2:[280,90], h3:[280,150],
+        o1:[520,90]
+      };
+      const links = [
+        ["i1","h1"],["i1","h2"],["i1","h3"],
+        ["i2","h1"],["i2","h2"],["i2","h3"],
+        ["h1","o1"],["h2","o1"],["h3","o1"]
+      ];
+      links.forEach(([a,b]) => {
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", nodes[a][0]); line.setAttribute("y1", nodes[a][1]);
+        line.setAttribute("x2", nodes[b][0]); line.setAttribute("y2", nodes[b][1]);
+        line.setAttribute("class", "nn-link");
+        svg.appendChild(line);
+      });
+      Object.values(nodes).forEach(([x,y]) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 10);
+        c.setAttribute("class", "nn-node");
+        svg.appendChild(c);
+      });
+      const signal = document.createElementNS(NS, "circle");
+      signal.setAttribute("r", 5);
+      signal.setAttribute("class", "nn-signal");
+      svg.appendChild(signal);
+
+      let segment = 0, t = 0;
+      function animateSignal() {
+        const [a,b] = links[segment];
+        const [x1,y1] = nodes[a];
+        const [x2,y2] = nodes[b];
+        const x = x1 + (x2 - x1) * t;
+        const y = y1 + (y2 - y1) * t;
+        signal.setAttribute("cx", x);
+        signal.setAttribute("cy", y);
+        t += 0.02;
+        if (t >= 1) {
+          t = 0;
+          segment = (segment + 1) % links.length;
+        }
+        requestAnimationFrame(animateSignal);
+      }
+      animateSignal();
+    </script>
 </body>
 </html>
